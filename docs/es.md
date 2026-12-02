@@ -1,21 +1,27 @@
 # Uniview
 
-Integración de Uniview para Gladys Assistant.
+Cámaras y NVR Uniview en local en Gladys: imágenes, estado de conexión y escenas. Todo permanece en su red doméstica.
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Uniview** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+Busque **Uniview** en la tienda de integraciones externas y haga clic en **Instalar**. Espere a que el contenedor arranque.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+En la pestaña **Configuración**, introduzca la **dirección** (IP o nombre de host) de la cámara o del NVR, el **puerto**, **HTTPS** si el dispositivo lo usa, el **usuario** y la **contraseña**, y el **número de canales** (1 para una cámara, el número de cámaras conectadas para un NVR). Haga clic en **Probar la conexión** y lance una búsqueda en Gladys para añadir los dispositivos.
+
+La integración usa la interfaz LAPI del dispositivo con autenticación Digest. Use una cuenta dedicada con permisos de visualización. Se aceptan certificados HTTPS autofirmados. Si las imágenes se rechazan por ser demasiado grandes (150 KB máximo), reduzca la resolución del flujo principal.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+La búsqueda propone un dispositivo para la cámara/el NVR (un estado _En línea_ comprobado cada minuto) y un dispositivo cámara por canal. Las imágenes se actualizan cada minuto y bajo demanda desde los paneles.
+
+## Escenas y paneles
+
+- **Disparador — Conexión modificada**: se activa cuando el dispositivo se desconecta o vuelve a conectarse. Filtre por dispositivo y nuevo estado; la escena recibe `status` y `name`.
+- **Acción — Tomar una imagen**: captura una imagen reciente de una cámara. Salida: `taken` (verdadero/falso).
+- **Widget — Estado Uniview**: conexión, modelo y canales, con un botón _Actualizar_.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-uniview/issues).
+¿Una pregunta o un problema? Pregúntelo en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra una issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-uniview/issues).
