@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Local Uniview camera and NVR support over the LAPI interface (Digest authentication, HTTP or HTTPS): connection status device and one camera device per channel, with periodic and on-demand snapshots.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, demo scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-uniview/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-uniview/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-uniview/releases/tag/v1.1.0
