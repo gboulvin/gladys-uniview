@@ -3,177 +3,294 @@
   "type": "device",
   "name": "Uniview",
   "description": {
-    "en": "Caméras et NVR Uniview",
-    "fr": "Intégration Uniview pour Gladys Assistant.",
-    "de": "Uniview-Integration für Gladys Assistant.",
-    "es": "Integración de Uniview para Gladys Assistant."
+    "en": "Local Uniview cameras and NVRs: snapshots and connection status",
+    "fr": "Caméras et NVR Uniview en local : images et état de connexion",
+    "de": "Lokale Uniview-Kameras und NVRs: Bilder und Verbindungsstatus",
+    "es": "Cámaras y NVR Uniview en local: imágenes y estado de conexión"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-uniview:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-uniview/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the address and the credentials of your Uniview camera or NVR. Everything stays on your local network. Then save and run a discovery to add the devices.",
+        "fr": "Saisissez l'adresse et les identifiants de votre caméra ou NVR Uniview. Tout reste sur votre réseau local. Enregistrez, puis lancez une recherche pour ajouter les appareils.",
+        "de": "Geben Sie Adresse und Zugangsdaten Ihrer Uniview-Kamera oder Ihres NVR ein. Alles bleibt in Ihrem lokalen Netzwerk. Speichern und danach die Suche starten, um die Geräte hinzuzufügen.",
+        "es": "Introduzca la dirección y las credenciales de su cámara o NVR Uniview. Todo permanece en su red local. Guarde y lance una búsqueda para añadir los dispositivos."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Address",
+        "fr": "Adresse",
+        "de": "Adresse",
+        "es": "Dirección"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the camera or NVR.",
+        "fr": "Adresse IP ou nom d'hôte de la caméra ou du NVR.",
+        "de": "IP-Adresse oder Hostname der Kamera oder des NVR.",
+        "es": "Dirección IP o nombre de host de la cámara o del NVR."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.64",
+        "fr": "ex. 192.168.1.64",
+        "de": "z. B. 192.168.1.64",
+        "es": "p. ej. 192.168.1.64"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 80,
+      "min": 1,
+      "max": 65535,
+      "description": {
+        "en": "Web port of the device (80 for HTTP, 443 for HTTPS).",
+        "fr": "Port web de l'appareil (80 en HTTP, 443 en HTTPS).",
+        "de": "Web-Port des Geräts (80 für HTTP, 443 für HTTPS).",
+        "es": "Puerto web del dispositivo (80 para HTTP, 443 para HTTPS)."
+      }
+    },
+    {
+      "key": "use_https",
+      "type": "boolean",
+      "label": {
+        "en": "Use HTTPS",
+        "fr": "Utiliser HTTPS",
+        "de": "HTTPS verwenden",
+        "es": "Usar HTTPS"
+      },
+      "required": false,
+      "default": false,
+      "description": {
+        "en": "Self-signed certificates are accepted: the device is on your local network.",
+        "fr": "Les certificats auto-signés sont acceptés : l'appareil est sur votre réseau local.",
+        "de": "Selbstsignierte Zertifikate werden akzeptiert: Das Gerät befindet sich in Ihrem lokalen Netzwerk.",
+        "es": "Se aceptan certificados autofirmados: el dispositivo está en su red local."
+      }
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Nom d'utilisateur",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "channels",
+      "type": "number",
+      "label": {
+        "en": "Number of channels",
+        "fr": "Nombre de voies",
+        "de": "Anzahl der Kanäle",
+        "es": "Número de canales"
+      },
+      "required": false,
+      "default": 1,
+      "min": 1,
+      "max": 64,
+      "description": {
+        "en": "1 for a camera, the number of connected cameras for an NVR.",
+        "fr": "1 pour une caméra, le nombre de caméras raccordées pour un NVR.",
+        "de": "1 für eine Kamera, die Anzahl angeschlossener Kameras für einen NVR.",
+        "es": "1 para una cámara, el número de cámaras conectadas para un NVR."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 20
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "connection_changed",
+      "label": {
+        "en": "Connection changed",
+        "fr": "Connexion modifiée",
+        "de": "Verbindung geändert",
+        "es": "Conexión modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The Uniview device went offline or came back online.",
+        "fr": "L'appareil Uniview est passé hors ligne ou est revenu en ligne.",
+        "de": "Das Uniview-Gerät ist offline gegangen oder wieder online.",
+        "es": "El dispositivo Uniview se ha desconectado o ha vuelto a conectarse."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "take_snapshot",
+      "label": {
+        "en": "Take a snapshot",
+        "fr": "Prendre une image",
+        "de": "Bild aufnehmen",
+        "es": "Tomar una imagen"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Capture a fresh image from a Uniview camera.",
+        "fr": "Capture une image récente d'une caméra Uniview.",
+        "de": "Nimmt ein aktuelles Bild einer Uniview-Kamera auf.",
+        "es": "Captura una imagen reciente de una cámara Uniview."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "taken",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Snapshot taken",
+            "fr": "Image capturée",
+            "de": "Bild aufgenommen",
+            "es": "Imagen capturada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "uniview_status",
+      "label": {
+        "en": "Uniview status",
+        "fr": "État Uniview",
+        "de": "Uniview-Status",
+        "es": "Estado Uniview"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Connection, model and channels of the device, with an image refresh button.",
+        "fr": "Connexion, modèle et voies de l'appareil, avec un bouton d'actualisation des images.",
+        "de": "Verbindung, Modell und Kanäle des Geräts mit Schaltfläche zum Aktualisieren der Bilder.",
+        "es": "Conexión, modelo y canales del dispositivo, con un botón para actualizar las imágenes."
+      },
+      "icon": "camera",
+      "action_timeout_seconds": 30
     }
   ]
 }

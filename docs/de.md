@@ -1,21 +1,27 @@
 # Uniview
 
-Uniview-Integration für Gladys Assistant.
+Lokale Uniview-Kameras und NVRs in Gladys: Bilder, Verbindungsstatus und Szenen. Alles bleibt in Ihrem Heimnetzwerk.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Uniview** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Suchen Sie im Store der externen Integrationen nach **Uniview** und klicken Sie auf **Installieren**. Warten Sie, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Geben Sie im Tab **Konfiguration** die **Adresse** (IP oder Hostname) der Kamera oder des NVR, den **Port**, **HTTPS** falls das Gerät es nutzt, **Benutzername** und **Passwort** sowie die **Anzahl der Kanäle** ein (1 für eine Kamera, die Anzahl angeschlossener Kameras für einen NVR). Klicken Sie auf **Verbindung testen** und starten Sie dann in Gladys die Suche, um die Geräte hinzuzufügen.
 
-## Verwendung
+Die Integration nutzt die LAPI-Schnittstelle des Geräts mit Digest-Authentifizierung. Verwenden Sie ein eigenes Konto mit Leserechten. Selbstsignierte HTTPS-Zertifikate werden akzeptiert. Werden Bilder als zu groß abgelehnt (maximal 150 KB), verringern Sie die Auflösung des Hauptstreams.
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+## Nutzung
+
+Die Suche bietet ein Gerät für Kamera/NVR (ein Status _Online_, jede Minute geprüft) und ein Kameragerät pro Kanal. Die Bilder werden jede Minute und auf Anfrage aus Dashboards aktualisiert.
+
+## Szenen und Dashboards
+
+- **Auslöser — Verbindung geändert**: wird ausgelöst, wenn das Gerät offline geht oder wieder online kommt. Filter nach Gerät und neuem Status; die Szene erhält `status` und `name`.
+- **Aktion — Bild aufnehmen**: nimmt ein aktuelles Bild einer Kamera auf. Ausgabe: `taken` (wahr/falsch).
+- **Widget — Uniview-Status**: Verbindung, Modell und Kanäle mit der Schaltfläche _Aktualisieren_.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-uniview/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-uniview/issues).

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b2a4a"/>
+  <rect y="400" width="800" height="134" fill="#09213a"/>
+  <g transform="translate(400 200)">
+    <rect x="-150" y="-70" width="240" height="120" rx="26" fill="#f4f7fb"/>
+    <path d="M90 -30 L170 -62 L170 42 L90 10 Z" fill="#d7e1ee"/>
+    <circle cx="-30" cy="-10" r="48" fill="#0b2a4a"/>
+    <circle cx="-30" cy="-10" r="32" fill="#1b6fd1"/>
+    <circle cx="-42" cy="-22" r="9" fill="#9cc8ff"/>
+    <circle cx="70" cy="-45" r="7" fill="#e5322d"/>
+    <rect x="-20" y="50" width="40" height="40" fill="#d7e1ee"/>
+    <rect x="-70" y="88" width="140" height="14" rx="7" fill="#f4f7fb"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">Uniview</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#8fb4de">Cameras &amp; NVR · Local</text>
+</svg>

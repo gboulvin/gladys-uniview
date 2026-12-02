@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Uniview integration, created from the Gladys JavaScript template.
+- Local Uniview camera and NVR support over the LAPI interface (Digest authentication, HTTP or HTTPS): connection status device and one camera device per channel, with periodic and on-demand snapshots.
+- Scene trigger `connection_changed`, scene action `take_snapshot` and dashboard widget `uniview_status`.
+- "Test the connection" action in the Configuration screen.
+- Documentation, manifest texts and cover image in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` stays at 0.16.1, already the latest version.
+
+### Removed
+
+- The template demo devices, weather provider, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-uniview/commits/main
